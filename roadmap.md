@@ -5,4 +5,4 @@
 - [ ] Médias, menus et paramètres.
 - [ ] Site public dynamique et SEO.
 - [ ] Tests et vérification navigateur.
-- [ ] Premier administrateur : adresse email et compte Supabase nécessaires.
+- [ ] Premier administrateur : naykor@hotmail.fr ; vérifier le compte Supabase.
