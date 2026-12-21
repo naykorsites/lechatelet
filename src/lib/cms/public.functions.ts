@@ -55,10 +55,9 @@ export const sendContactMessage = createServerFn({ method: 'POST' })
       return { ok: false };
     }
     if (trap) return { ok: true }; // a bot: stored, not emailed
-    const result = await notifyOwner(
+    await notifyOwner(
       { subject: 'Nouveau message depuis le site Le Châtelet', text: `Nom : ${name}\nE-mail : ${email}\nTéléphone : ${phone || '—'}\nDates souhaitées : ${dates || '—'}\n\n${message}`, replyTo: email },
       { apiKey: process.env['LOVABLE_API_KEY'], idempotencyKey: `contact-${id}` },
     );
-    console.log('owner notification', JSON.stringify(result));
     return { ok: true };
   });
