@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## CMS architecture
+- Use TanStack Start file routes with public SSR and a client-only `_authenticated` gate for Supabase browser sessions; RLS enforces all data access.
+- Keep CMS helpers under src/lib/cms and CMS UI under src/components/cms to separate editorial features from the public site.
+- Store editorial roles only in protected user_roles, never profiles or editable metadata, to prevent escalation.
+- Sanitize rich HTML before save and render; reject unsafe navigation URLs to prevent stored script execution.
