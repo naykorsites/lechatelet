@@ -34,3 +34,5 @@ use the editor.
 - Keep CMS helpers under src/lib/cms and CMS UI under src/components/cms to separate editorial features from the public site.
 - Store editorial roles only in protected user_roles, never profiles or editable metadata, to prevent escalation.
 - Sanitize rich HTML before save and render; reject unsafe navigation URLs to prevent stored script execution.
+- Keep visitor-facing pages under src/components/site with `ch-` classes and `.chatelet`-scoped tokens, so public design changes never restyle the admin.
+- Public routes read content through getPublicSite (pages, settings, menus); room pages are `pages` rows with template `room`, so no content is hard-coded in components.
