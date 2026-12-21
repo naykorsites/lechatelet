@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      contact_messages: {
+        Row: {
+          created_at: string
+          dates: string
+          email: string
+          id: string
+          is_read: boolean
+          message: string
+          name: string
+          phone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dates?: string
+          email: string
+          id?: string
+          is_read?: boolean
+          message: string
+          name: string
+          phone?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          dates?: string
+          email?: string
+          id?: string
+          is_read?: boolean
+          message?: string
+          name?: string
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       media_files: {
         Row: {
           alt_text: string
@@ -87,12 +124,17 @@ export type Database = {
       }
       pages: {
         Row: {
+          amenities: string[]
           content: string
           created_at: string
+          excerpt: string
           featured_image: string | null
+          gallery: string[]
           id: string
           meta_description: string
           meta_title: string
+          order_index: number
+          price: string
           slug: string
           status: Database["public"]["Enums"]["content_status"]
           template: string
@@ -101,12 +143,17 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          amenities?: string[]
           content?: string
           created_at?: string
+          excerpt?: string
           featured_image?: string | null
+          gallery?: string[]
           id?: string
           meta_description?: string
           meta_title?: string
+          order_index?: number
+          price?: string
           slug: string
           status?: Database["public"]["Enums"]["content_status"]
           template?: string
@@ -114,12 +161,17 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          amenities?: string[]
           content?: string
           created_at?: string
+          excerpt?: string
           featured_image?: string | null
+          gallery?: string[]
           id?: string
           meta_description?: string
           meta_title?: string
+          order_index?: number
+          price?: string
           slug?: string
           status?: Database["public"]["Enums"]["content_status"]
           template?: string
