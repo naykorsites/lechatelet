@@ -12,7 +12,7 @@ import type { PublicSiteData } from './head';
 /** Direct booking: room, live calendar, travellers and the price split (30 % deposit, 70 % on arrival), next to the Airbnb link. */
 export function BookingWidget({ data, roomId, choose = false }: { data: PublicSiteData; roomId?: string; choose?: boolean }) {
   const rooms = data.rooms;
-  const [selected, setSelected] = useState(roomId ?? rooms[0]?.id ?? '');
+  const [selected, setSelected] = useState(roomId ?? rooms.find((r) => r.is_bookable && r.nightly_rate_cents)?.id ?? rooms[0]?.id ?? '');
   const [checkIn, setCheckIn] = useState<string | null>(null);
   const [checkOut, setCheckOut] = useState<string | null>(null);
   const [guests, setGuests] = useState(2);
