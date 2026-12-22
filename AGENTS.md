@@ -36,3 +36,6 @@ use the editor.
 - Sanitize rich HTML before save and render; reject unsafe navigation URLs to prevent stored script execution.
 - Keep visitor-facing pages under src/components/site with `ch-` classes and `.chatelet`-scoped tokens, so public design changes never restyle the admin.
 - Public routes read content through getPublicSite (pages, settings, menus); room pages are `pages` rows with template `room`, so no content is hard-coded in components.
+- Keep booking rules (dates, 30 % deposit, ledger, CSV) as pure functions in src/lib/booking/rules.ts, shared by site and admin, so money logic is tested once.
+- Bookings and blocked dates are staff-only tables; the public site reads availability only through a server function that returns date ranges, so guest details never leave the server.
+- Database triggers, not the UI, enforce the deposit split and reject overlapping stays or blocks, so no client can double-book a room.
