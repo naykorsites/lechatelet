@@ -8,8 +8,8 @@ import { sendContactMessage } from '@/lib/cms/public.functions';
 const empty = { name: '', email: '', phone: '', dates: '', message: '', trap: '' };
 type Key = keyof typeof empty;
 
-export function ContactForm({ room }: { room?: string }) {
-  const [values, setValues] = useState({ ...empty, message: room ? `Bonjour, je souhaite séjourner dans : ${room}.\n` : '' });
+export function ContactForm({ room, dates }: { room?: string; dates?: string }) {
+  const [values, setValues] = useState({ ...empty, dates: dates ?? '', message: room ? `Bonjour, je souhaite séjourner dans : ${room}.\n` : '' });
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
   const send = useServerFn(sendContactMessage);
   const mutation = useMutation({

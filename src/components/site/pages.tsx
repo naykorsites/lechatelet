@@ -5,11 +5,18 @@ import type { PublicSiteData } from './head';
 import { SiteShell } from './shell';
 import { Gallery } from './gallery';
 import { ContactForm } from './contact-form';
+import { BookingWidget } from './booking';
+import { euros } from '@/lib/booking/rules';
 
 type Props = { data: PublicSiteData };
 
 function Ornament() {
   return <span className="ch-ornament" aria-hidden="true"><i /><b /><i /></span>;
+}
+
+/** Displayed price: the text written in the admin, else the nightly rate. */
+function priceOf(room: { price: string; nightly_rate_cents: number | null } | undefined) {
+  return room?.price || (room?.nightly_rate_cents ? `${euros(room.nightly_rate_cents)} la nuit` : 'Tarif sur demande');
 }
 
 function RoomCards({ data, except }: { data: PublicSiteData; except?: string }) {
@@ -24,7 +31,7 @@ function RoomCards({ data, except }: { data: PublicSiteData; except?: string }) 
             <span className="ch-room-body">
               <strong>{room.title}</strong>
               {room.excerpt && <span>{room.excerpt}</span>}
-              <span className="ch-room-foot"><em>{room.price || 'Tarif sur demande'}</em><span className="ch-link">Découvrir <ArrowRight size={15} /></span></span>
+              <span className="ch-room-foot"><em>{priceOf(room)}</em><span className="ch-link">Découvrir <ArrowRight size={15} /></span></span>
             </span>
           </Link>
         );
@@ -139,14 +146,14 @@ export function RoomPage({ data }: Props) {
         </div>
         <aside className="ch-room-aside">
           <p className="ch-eyebrow">Tarif indicatif</p>
-          <p className="ch-price">{page.price || 'Tarif sur demande'}</p>
+          <p className="ch-price">{priceOf(data.rooms.find((r) => r.id === page.id) ?? { price: page.price, nightly_rate_cents: null })}</p>
           {page.amenities.length > 0 && (
             <>
               <p className="ch-eyebrow">Équipements</p>
               <ul>{page.amenities.map((a) => <li key={a}><Check size={16} aria-hidden="true" />{a}</li>)}</ul>
             </>
           )}
-          <Link to="/contact" search={{ chambre: page.title }} className="ch-button">Demander une réservation</Link>
+          <a href="#reserver" className="ch-button">Réserver cette chambre</a>
         </aside>
       </section>
       {page.gallery.length > 0 && (
@@ -155,6 +162,10 @@ export function RoomPage({ data }: Props) {
           <Gallery images={page.gallery} alts={data.alts} label={page.title} />
         </section>
       )}
+      <section id="reserver" className="ch-section ch-reserve">
+        <div className="ch-heading"><p className="ch-eyebrow">Réservation directe</p><h2>Réserver {page.title}</h2><Ornament /></div>
+        <BookingWidget data={data} roomId={page.id} />
+      </section>
       {data.rooms.length > 1 && (
         <section className="ch-section">
           <div className="ch-heading"><p className="ch-eyebrow">À découvrir aussi</p><h2>Nos autres chambres</h2><Ornament /></div>
@@ -187,7 +198,7 @@ export function ContentPage({ data, eyebrow }: Props & { eyebrow?: string }) {
   );
 }
 
-export function ContactPage({ data, room }: Props & { room?: string }) {
+export function ContactPage({ data, room, dates }: Props & { room?: string; dates?: string }) {
   const { settings } = data;
   const phone = settings['phone'];
   const email = settings['contact_email'];
@@ -204,7 +215,20 @@ export function ContactPage({ data, room }: Props & { room?: string }) {
           {email && <p><Mail size={18} aria-hidden="true" /><a href={`mailto:${email}`}>{email}</a></p>}
           {settings['tagline'] && <p className="ch-contact-note">{settings['tagline']}</p>}
         </div>
-        <ContactForm {...(room ? { room } : {})} />
+        <ContactForm {...(room ? { room } : {})} {...(dates ? { dates } : {})} />
+      </section>
+    </SiteShell>
+  );
+}
+
+export function ReservePage({ data, room }: Props & { room?: string }) {
+  const { settings } = data;
+  const chosen = data.rooms.find((r) => r.slug === room);
+  return (
+    <SiteShell data={data}>
+      <PageHero eyebrow="Réservation directe" title={settings['booking_title'] || 'Réserver votre séjour'} {...(settings['booking_intro'] ? { lead: settings['booking_intro'] } : {})} />
+      <section className="ch-section ch-section-tight ch-reserve">
+        {data.rooms.length ? <BookingWidget data={data} choose {...(chosen ? { roomId: chosen.id } : {})} /> : <p className="ch-empty">Nos chambres seront présentées ici très bientôt.</p>}
       </section>
     </SiteShell>
   );

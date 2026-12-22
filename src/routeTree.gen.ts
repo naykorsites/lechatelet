@@ -13,15 +13,19 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ReserverRouteImport } from './routes/reserver'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 import { Route as ChambresIndexRouteImport } from './routes/chambres.index'
 import { Route as ChambresSlugRouteImport } from './routes/chambres.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminAccountingRouteImport } from './routes/_authenticated/admin.accounting'
+import { Route as AuthenticatedAdminBookingsRouteImport } from './routes/_authenticated/admin.bookings'
 import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
 import { Route as AuthenticatedAdminMenusRouteImport } from './routes/_authenticated/admin.menus'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
+import { Route as AuthenticatedAdminPlanningRouteImport } from './routes/_authenticated/admin.planning'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
 import { Route as AuthenticatedAdminPagesIndexRouteImport } from './routes/_authenticated/admin.pages.index'
 import { Route as AuthenticatedAdminPagesIdRouteImport } from './routes/_authenticated/admin.pages.$id'
@@ -45,6 +49,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReserverRoute = ReserverRouteImport.update({
+  id: '/reserver',
+  path: '/reserver',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -77,6 +86,18 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/admin/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminAccountingRoute =
+  AuthenticatedAdminAccountingRouteImport.update({
+    id: '/admin/accounting',
+    path: '/admin/accounting',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminBookingsRoute =
+  AuthenticatedAdminBookingsRouteImport.update({
+    id: '/admin/bookings',
+    path: '/admin/bookings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
   id: '/admin/media',
   path: '/admin/media',
@@ -91,6 +112,12 @@ const AuthenticatedAdminMessagesRoute =
   AuthenticatedAdminMessagesRouteImport.update({
     id: '/admin/messages',
     path: '/admin/messages',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminPlanningRoute =
+  AuthenticatedAdminPlanningRouteImport.update({
+    id: '/admin/planning',
+    path: '/admin/planning',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAdminSettingsRoute =
@@ -128,14 +155,18 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
   '/contact': typeof ContactRoute
+  '/reserver': typeof ReserverRoute
   '/admin/login': typeof AdminLoginRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/chambres/$slug': typeof ChambresSlugRoute
   '/articles/': typeof ArticlesIndexRoute
   '/chambres/': typeof ChambresIndexRoute
+  '/admin/accounting': typeof AuthenticatedAdminAccountingRoute
+  '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/menus': typeof AuthenticatedAdminMenusRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/planning': typeof AuthenticatedAdminPlanningRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/pages/$id': typeof AuthenticatedAdminPagesIdRoute
@@ -147,14 +178,18 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
   '/contact': typeof ContactRoute
+  '/reserver': typeof ReserverRoute
   '/admin/login': typeof AdminLoginRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/chambres/$slug': typeof ChambresSlugRoute
   '/articles': typeof ArticlesIndexRoute
   '/chambres': typeof ChambresIndexRoute
+  '/admin/accounting': typeof AuthenticatedAdminAccountingRoute
+  '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/menus': typeof AuthenticatedAdminMenusRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/planning': typeof AuthenticatedAdminPlanningRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/pages/$id': typeof AuthenticatedAdminPagesIdRoute
@@ -168,14 +203,18 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/$slug': typeof SlugRoute
   '/contact': typeof ContactRoute
+  '/reserver': typeof ReserverRoute
   '/admin/login': typeof AdminLoginRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/chambres/$slug': typeof ChambresSlugRoute
   '/articles/': typeof ArticlesIndexRoute
   '/chambres/': typeof ChambresIndexRoute
+  '/_authenticated/admin/accounting': typeof AuthenticatedAdminAccountingRoute
+  '/_authenticated/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
   '/_authenticated/admin/menus': typeof AuthenticatedAdminMenusRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/_authenticated/admin/planning': typeof AuthenticatedAdminPlanningRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/pages/$id': typeof AuthenticatedAdminPagesIdRoute
@@ -189,14 +228,18 @@ export interface FileRouteTypes {
     | '/'
     | '/$slug'
     | '/contact'
+    | '/reserver'
     | '/admin/login'
     | '/articles/$slug'
     | '/chambres/$slug'
     | '/articles/'
     | '/chambres/'
+    | '/admin/accounting'
+    | '/admin/bookings'
     | '/admin/media'
     | '/admin/menus'
     | '/admin/messages'
+    | '/admin/planning'
     | '/admin/settings'
     | '/admin/'
     | '/admin/pages/$id'
@@ -208,14 +251,18 @@ export interface FileRouteTypes {
     | '/'
     | '/$slug'
     | '/contact'
+    | '/reserver'
     | '/admin/login'
     | '/articles/$slug'
     | '/chambres/$slug'
     | '/articles'
     | '/chambres'
+    | '/admin/accounting'
+    | '/admin/bookings'
     | '/admin/media'
     | '/admin/menus'
     | '/admin/messages'
+    | '/admin/planning'
     | '/admin/settings'
     | '/admin'
     | '/admin/pages/$id'
@@ -228,14 +275,18 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/$slug'
     | '/contact'
+    | '/reserver'
     | '/admin/login'
     | '/articles/$slug'
     | '/chambres/$slug'
     | '/articles/'
     | '/chambres/'
+    | '/_authenticated/admin/accounting'
+    | '/_authenticated/admin/bookings'
     | '/_authenticated/admin/media'
     | '/_authenticated/admin/menus'
     | '/_authenticated/admin/messages'
+    | '/_authenticated/admin/planning'
     | '/_authenticated/admin/settings'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/pages/$id'
@@ -249,6 +300,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   SlugRoute: typeof SlugRoute
   ContactRoute: typeof ContactRoute
+  ReserverRoute: typeof ReserverRoute
   AdminLoginRoute: typeof AdminLoginRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   ChambresSlugRoute: typeof ChambresSlugRoute
@@ -284,6 +336,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reserver': {
+      id: '/reserver'
+      path: '/reserver'
+      fullPath: '/reserver'
+      preLoaderRoute: typeof ReserverRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/login': {
@@ -328,6 +387,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/accounting': {
+      id: '/_authenticated/admin/accounting'
+      path: '/admin/accounting'
+      fullPath: '/admin/accounting'
+      preLoaderRoute: typeof AuthenticatedAdminAccountingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/bookings': {
+      id: '/_authenticated/admin/bookings'
+      path: '/admin/bookings'
+      fullPath: '/admin/bookings'
+      preLoaderRoute: typeof AuthenticatedAdminBookingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/media': {
       id: '/_authenticated/admin/media'
       path: '/admin/media'
@@ -347,6 +420,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/messages'
       fullPath: '/admin/messages'
       preLoaderRoute: typeof AuthenticatedAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/planning': {
+      id: '/_authenticated/admin/planning'
+      path: '/admin/planning'
+      fullPath: '/admin/planning'
+      preLoaderRoute: typeof AuthenticatedAdminPlanningRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/settings': {
@@ -388,9 +468,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminAccountingRoute: typeof AuthenticatedAdminAccountingRoute
+  AuthenticatedAdminBookingsRoute: typeof AuthenticatedAdminBookingsRoute
   AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
   AuthenticatedAdminMenusRoute: typeof AuthenticatedAdminMenusRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
+  AuthenticatedAdminPlanningRoute: typeof AuthenticatedAdminPlanningRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminPagesIdRoute: typeof AuthenticatedAdminPagesIdRoute
@@ -400,9 +483,12 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminAccountingRoute: AuthenticatedAdminAccountingRoute,
+  AuthenticatedAdminBookingsRoute: AuthenticatedAdminBookingsRoute,
   AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
   AuthenticatedAdminMenusRoute: AuthenticatedAdminMenusRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
+  AuthenticatedAdminPlanningRoute: AuthenticatedAdminPlanningRoute,
   AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminPagesIdRoute: AuthenticatedAdminPagesIdRoute,
@@ -419,6 +505,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   SlugRoute: SlugRoute,
   ContactRoute: ContactRoute,
+  ReserverRoute: ReserverRoute,
   AdminLoginRoute: AdminLoginRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   ChambresSlugRoute: ChambresSlugRoute,

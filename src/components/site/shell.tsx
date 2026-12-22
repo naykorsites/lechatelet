@@ -25,7 +25,7 @@ export function SiteShell({ data, overlay = false, children }: { data: PublicSit
           {header.map((m) => (
             <a key={m.id} href={safeUrl(m.url)} aria-current={active(m.url) ? 'page' : undefined}>{m.label}</a>
           ))}
-          <Link to="/contact" className="ch-nav-cta" onClick={() => setOpen(false)}>Réserver</Link>
+          <Link to="/reserver" className="ch-nav-cta" onClick={() => setOpen(false)}>Réserver</Link>
         </nav>
         <button type="button" className="ch-burger" aria-expanded={open} aria-controls="ch-nav" aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setOpen(!open)}>
           {open ? <X size={24} /> : <Menu size={24} />}

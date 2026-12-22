@@ -6,9 +6,10 @@ import { ContactPage } from '@/components/site/pages';
 import { Failure, Missing } from '@/components/cms/common';
 
 export const Route = createFileRoute('/contact')({
-  validateSearch: (search: Record<string, unknown>): { chambre?: string } => {
+  validateSearch: (search: Record<string, unknown>): { chambre?: string; dates?: string } => {
     const room = search['chambre'];
-    return typeof room === 'string' && room ? { chambre: room.slice(0, 80) } : {};
+    const dates = search['dates'];
+    return { ...(typeof room === 'string' && room ? { chambre: room.slice(0, 80) } : {}), ...(typeof dates === 'string' && dates ? { dates: dates.slice(0, 120) } : {}) };
   },
   loader: ({ context }) => context.queryClient.ensureQueryData(publicQuery()),
   head: ({ loaderData }) => publicHead(loaderData ? { ...loaderData, page: null } : undefined, {
@@ -22,6 +23,6 @@ export const Route = createFileRoute('/contact')({
 
 function Contact() {
   const { data } = useSuspenseQuery(publicQuery());
-  const { chambre } = Route.useSearch();
-  return <ContactPage data={data} {...(chambre ? { room: chambre } : {})} />;
+  const { chambre, dates } = Route.useSearch();
+  return <ContactPage data={data} {...(chambre ? { room: chambre } : {})} {...(dates ? { dates } : {})} />;
 }

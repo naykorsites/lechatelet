@@ -14,6 +14,144 @@ export type Database = {
   }
   public: {
     Tables: {
+      availability_blocks: {
+        Row: {
+          created_at: string
+          end_date: string
+          id: string
+          note: string
+          reason: string
+          room_id: string
+          start_date: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          end_date: string
+          id?: string
+          note?: string
+          reason?: string
+          room_id: string
+          start_date: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          end_date?: string
+          id?: string
+          note?: string
+          reason?: string
+          room_id?: string
+          start_date?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "availability_blocks_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bookings: {
+        Row: {
+          balance_cents: number
+          balance_method: string
+          balance_paid_at: string | null
+          check_in: string
+          check_out: string
+          created_at: string
+          deposit_cents: number
+          deposit_method: string
+          deposit_paid_at: string | null
+          email: string
+          expires_at: string | null
+          first_name: string
+          guests: number
+          id: string
+          last_name: string
+          nightly_rate_cents: number
+          notes: string
+          payment_status: Database["public"]["Enums"]["payment_status"]
+          phone: string
+          refunded_at: string | null
+          room_id: string
+          status: Database["public"]["Enums"]["booking_status"]
+          stripe_payment_intent_id: string | null
+          stripe_session_id: string | null
+          total_cents: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance_cents?: number
+          balance_method?: string
+          balance_paid_at?: string | null
+          check_in: string
+          check_out: string
+          created_at?: string
+          deposit_cents?: number
+          deposit_method?: string
+          deposit_paid_at?: string | null
+          email: string
+          expires_at?: string | null
+          first_name: string
+          guests?: number
+          id?: string
+          last_name: string
+          nightly_rate_cents: number
+          notes?: string
+          payment_status?: Database["public"]["Enums"]["payment_status"]
+          phone?: string
+          refunded_at?: string | null
+          room_id: string
+          status?: Database["public"]["Enums"]["booking_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          total_cents: number
+          updated_at?: string
+        }
+        Update: {
+          balance_cents?: number
+          balance_method?: string
+          balance_paid_at?: string | null
+          check_in?: string
+          check_out?: string
+          created_at?: string
+          deposit_cents?: number
+          deposit_method?: string
+          deposit_paid_at?: string | null
+          email?: string
+          expires_at?: string | null
+          first_name?: string
+          guests?: number
+          id?: string
+          last_name?: string
+          nightly_rate_cents?: number
+          notes?: string
+          payment_status?: Database["public"]["Enums"]["payment_status"]
+          phone?: string
+          refunded_at?: string | null
+          room_id?: string
+          status?: Database["public"]["Enums"]["booking_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          total_cents?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_messages: {
         Row: {
           created_at: string
@@ -124,15 +262,19 @@ export type Database = {
       }
       pages: {
         Row: {
+          airbnb_url: string
           amenities: string[]
+          capacity: number
           content: string
           created_at: string
           excerpt: string
           featured_image: string | null
           gallery: string[]
           id: string
+          is_bookable: boolean
           meta_description: string
           meta_title: string
+          nightly_rate_cents: number | null
           order_index: number
           price: string
           slug: string
@@ -143,15 +285,19 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          airbnb_url?: string
           amenities?: string[]
+          capacity?: number
           content?: string
           created_at?: string
           excerpt?: string
           featured_image?: string | null
           gallery?: string[]
           id?: string
+          is_bookable?: boolean
           meta_description?: string
           meta_title?: string
+          nightly_rate_cents?: number | null
           order_index?: number
           price?: string
           slug: string
@@ -161,15 +307,19 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          airbnb_url?: string
           amenities?: string[]
+          capacity?: number
           content?: string
           created_at?: string
           excerpt?: string
           featured_image?: string | null
           gallery?: string[]
           id?: string
+          is_bookable?: boolean
           meta_description?: string
           meta_title?: string
+          nightly_rate_cents?: number | null
           order_index?: number
           price?: string
           slug?: string
@@ -314,7 +464,9 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "editor"
+      booking_status: "en_attente" | "confirmee" | "annulee" | "terminee"
       content_status: "draft" | "published"
+      payment_status: "non_paye" | "acompte_paye" | "solde_paye" | "rembourse"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -443,7 +595,9 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "editor"],
+      booking_status: ["en_attente", "confirmee", "annulee", "terminee"],
       content_status: ["draft", "published"],
+      payment_status: ["non_paye", "acompte_paye", "solde_paye", "rembourse"],
     },
   },
 } as const

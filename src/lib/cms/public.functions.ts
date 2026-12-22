@@ -18,7 +18,7 @@ export const getPublicSite = createServerFn({ method: 'GET' })
     const [s, m, r] = await Promise.all([
       db.from('site_settings').select('key,value'),
       db.from('menus').select('*').eq('is_visible', true).order('order_index'),
-      db.from('pages').select('id,title,slug,excerpt,price,featured_image').eq('status', 'published').eq('template', 'room').order('order_index').limit(50),
+      db.from('pages').select('id,title,slug,excerpt,price,featured_image,nightly_rate_cents,capacity,airbnb_url,is_bookable').eq('status', 'published').eq('template', 'room').order('order_index').limit(50),
     ]);
     if (s.error || m.error || r.error) throw new Error('Le site est temporairement indisponible.');
     const settings = Object.fromEntries(s.data.map((row) => [row.key, row.value])) as Record<string, string>;
